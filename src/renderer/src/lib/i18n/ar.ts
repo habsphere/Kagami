@@ -258,6 +258,9 @@ export const ar: Dictionary = {
   'status.CANCELLED': 'ملغاة',
   'status.ON_HIATUS': 'متوقفة مؤقتًا',
   'status.UNKNOWN': 'غير معروف',
+  'settings.autoSyncTrackers': 'مزامنة خدمات التتبع تلقائيًا',
+  'settings.autoSyncTrackersHint': 'يرفع الفصول المكتملة تلقائيًا إلى خدمات التتبع المرتبطة عند إنهاء القراءة.',
+
   'trackers.menu': 'خدمات التتبع…',
   'trackers.menuHint': 'اربط حسابات مثل MangaBaka وAniList وMyAnimeList لمزامنة تقدم القراءة.',
   'trackers.title': 'خدمات التتبع',

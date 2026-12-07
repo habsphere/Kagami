@@ -307,6 +307,9 @@ export const ptBR = {
   'status.UNKNOWN': 'Desconhecido',
 
   // --- trackers --------------------------------------------------------------
+  'settings.autoSyncTrackers': 'Sincronizar rastreadores automaticamente',
+  'settings.autoSyncTrackersHint': 'Envia o capítulo concluído aos rastreadores vinculados assim que você termina de ler.',
+
   'trackers.menu': 'Rastreadores…',
   'trackers.menuHint': 'Conecta contas como MangaBaka, AniList e MyAnimeList para sincronizar seu progresso.',
   'trackers.title': 'Rastreadores',
