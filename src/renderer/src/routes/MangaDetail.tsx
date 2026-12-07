@@ -5,6 +5,7 @@ import { assetUrl, request } from '@/lib/gql/client'
 import { statusLabel } from '@/lib/format'
 import { ChapterList } from '@/components/ChapterList'
 import { MangaCategories } from '@/components/MangaCategories'
+import { MangaTracking } from '@/components/MangaTracking'
 import { SourceMigration } from '@/components/SourceMigration'
 import { Button, Chip, ErrorNote, IconButton } from '@/components/ui'
 import { BackIcon, BookmarkIcon } from '@/components/ui/Icons'
@@ -180,6 +181,7 @@ export function MangaDetail(): React.ReactNode {
                     mangaId={mangaId}
                     assigned={manga.categories.nodes.map((c) => c.id)}
                   />
+                  <MangaTracking mangaId={mangaId} mangaTitle={manga.title} />
                   <SourceMigration manga={manga} />
                 </>
               ) : null}
