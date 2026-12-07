@@ -125,13 +125,21 @@ export function TrackersDialog({
     },
   })
 
-  const startSignIn = async (trackerId: number): Promise<void> => {
+  const startSignIn = async (trackerId: number, alreadyLoggedIn: boolean): Promise<void> => {
     clearFlow()
     const seq = attemptSeq.current
     setStartingId(trackerId)
 
     let authUrl: string | null = null
     try {
+      // Suwayomi returns `authUrl: null` while `isLoggedIn` is true, even when
+      // the token is expired. Clear the stale session first so OAuth trackers
+      // produce a fresh authorization link instead of looking like credentials.
+      if (alreadyLoggedIn) {
+        await request<LogoutTrackerMutation>(LOGOUT_TRACKER_MUTATION, { trackerId })
+        if (attemptSeq.current !== seq) return
+        invalidate()
+      }
       const res = await request<TrackerAuthUrlQuery>(TRACKER_AUTH_URL_QUERY, { id: trackerId })
       authUrl = res.tracker.authUrl ?? null
     } catch (err) {
@@ -278,7 +286,7 @@ export function TrackersDialog({
                           small
                           tone={expired ? 'primary' : 'neutral'}
                           disabled={busy || starting}
-                          onClick={() => void startSignIn(tracker.id)}
+                          onClick={() => void startSignIn(tracker.id, tracker.isLoggedIn)}
                         >
                           {starting
                             ? t('trackers.starting')
