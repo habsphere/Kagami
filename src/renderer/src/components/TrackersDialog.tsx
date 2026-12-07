@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { assetUrl, request } from '@/lib/gql/client'
+import { request } from '@/lib/gql/client'
 import {
   LOGIN_TRACKER_CREDENTIALS_MUTATION,
   LOGIN_TRACKER_OAUTH_MUTATION,
@@ -16,6 +16,7 @@ import type {
 import { useTrackers } from '@/lib/queries'
 import { platform } from '@/platform'
 import { isSafeHttpsUrl, normalizeManualCallbackUrl } from '@shared/trackerOAuth'
+import { TrackerIcon } from '@/components/TrackerIcon'
 import { Button, Chip, ErrorNote } from '@/components/ui'
 import { errorMessage } from '@/lib/format'
 import { useT } from '@/lib/i18n'
@@ -255,17 +256,7 @@ export function TrackersDialog({
                   className="rounded-card bg-bg/55 p-3 ring-1 ring-inset ring-line/70"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-lg bg-raised2 text-xs font-medium text-txt2">
-                      {tracker.icon ? (
-                        <img
-                          src={assetUrl(tracker.icon)}
-                          alt=""
-                          className="h-full w-full object-cover"
-                        />
-                      ) : (
-                        tracker.name.slice(0, 2).toUpperCase()
-                      )}
-                    </div>
+                    <TrackerIcon icon={tracker.icon} name={tracker.name} />
 
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">

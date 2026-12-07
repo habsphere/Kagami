@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { assetUrl, request } from '@/lib/gql/client'
+import { request } from '@/lib/gql/client'
 import { MANGA_TRACK_RECORDS_QUERY } from '@/lib/gql/operations/trackers'
 import type { MangaTrackRecordsQuery } from '@/lib/gql/generated/graphql'
 import { useTrackers } from '@/lib/queries'
 import { formatChapterProgress } from '@/lib/trackers/format'
 import { TrackDialog } from '@/components/TrackDialog'
+import { TrackerIcon } from '@/components/TrackerIcon'
 import { useT } from '@/lib/i18n'
 
 /**
@@ -46,13 +47,11 @@ export function MangaTracking({
               onClick={() => setOpen(true)}
               className="inline-flex items-center gap-1.5 rounded-full bg-raised2 px-3 py-1 text-xs font-medium text-txt transition hover:bg-line"
             >
-              {tracker?.icon ? (
-                <img
-                  src={assetUrl(tracker.icon)}
-                  alt=""
-                  className="h-3.5 w-3.5 rounded-xs object-cover"
-                />
-              ) : null}
+              <TrackerIcon
+                icon={tracker?.icon}
+                name={tracker?.name ?? `#${record.trackerId}`}
+                className="h-3.5 w-3.5 rounded-xs text-[8px]"
+              />
               <span>{tracker?.name ?? `#${record.trackerId}`}</span>
               <span className="tnum text-txt2">
                 · {formatChapterProgress(record.lastChapterRead, record.totalChapters)}

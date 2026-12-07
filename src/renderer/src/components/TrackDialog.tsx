@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { assetUrl, request } from '@/lib/gql/client'
+import { request } from '@/lib/gql/client'
 import {
   BIND_TRACK_MUTATION,
   FETCH_TRACK_MUTATION,
@@ -27,6 +27,7 @@ import {
   parseChapterInput,
 } from '@/lib/trackers/format'
 import { TrackersDialog } from '@/components/TrackersDialog'
+import { TrackerIcon } from '@/components/TrackerIcon'
 import { Button, Chip, ErrorNote, SearchField } from '@/components/ui'
 import { RefreshIcon } from '@/components/ui/Icons'
 import { errorMessage } from '@/lib/format'
@@ -144,13 +145,7 @@ function BoundRecordCard({
   return (
     <li className="space-y-3 rounded-card bg-bg/55 p-3.5 ring-1 ring-inset ring-line/70">
       <div className="flex items-start gap-3">
-        <div className="grid h-8 w-8 shrink-0 place-items-center overflow-hidden rounded-lg bg-raised2 text-xs font-medium text-txt2">
-          {tracker?.icon ? (
-            <img src={assetUrl(tracker.icon)} alt="" className="h-full w-full object-cover" />
-          ) : (
-            (tracker?.name ?? '?').slice(0, 2).toUpperCase()
-          )}
-        </div>
+        <TrackerIcon icon={tracker?.icon} name={tracker?.name ?? `#${record.trackerId}`} />
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -521,13 +516,11 @@ export function TrackDialog({
                             : 'bg-bg/60 text-txt2 ring-1 ring-inset ring-line hover:bg-raised2 hover:text-txt'
                         }`}
                       >
-                        {tr.icon ? (
-                          <img
-                            src={assetUrl(tr.icon)}
-                            alt=""
-                            className="h-4 w-4 rounded-sm object-cover"
-                          />
-                        ) : null}
+                        <TrackerIcon
+                          icon={tr.icon}
+                          name={tr.name}
+                          className="h-4 w-4 rounded-sm text-[9px]"
+                        />
                         <span>{tr.name}</span>
                       </button>
                     )
