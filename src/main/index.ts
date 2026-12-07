@@ -2,9 +2,11 @@ import { join } from 'node:path'
 import { app, shell, BrowserWindow, ipcMain } from 'electron'
 import { ServerManager } from './server/manager'
 import { checkForUpdate } from './update'
+import { TrackerOAuthFlow } from './trackerOAuth'
 import { IPC, type ServerStatus } from '../shared/types'
 
 const server = new ServerManager()
+const trackerOAuth = new TrackerOAuthFlow()
 let mainWindow: BrowserWindow | null = null
 
 function createWindow(): void {
@@ -89,6 +91,18 @@ if (!app.requestSingleInstanceLock()) {
       if (typeof enabled !== 'boolean') throw new Error('setFullScreen expects a boolean')
       mainWindow?.setFullScreen(enabled)
     })
+    ipcMain.handle(IPC.trackerOAuthStart, (_e, authUrl: unknown) => {
+      if (typeof authUrl !== 'string') throw new Error('trackerOAuthStart expects a string')
+      return trackerOAuth.start(authUrl, () => {
+        if (mainWindow) {
+          if (mainWindow.isMinimized()) mainWindow.restore()
+          mainWindow.focus()
+        }
+      })
+    })
+    ipcMain.handle(IPC.trackerOAuthCancel, () => {
+      trackerOAuth.cancel()
+    })
 
     server.on('status', (status: ServerStatus) => {
       mainWindow?.webContents.send(IPC.serverStatusChanged, status)
@@ -108,6 +122,9 @@ if (!app.requestSingleInstanceLock()) {
   })
 
   // The JVM is our child: it has to die with us, or it is orphaned holding the port.
-  app.on('before-quit', () => server.stop())
+  app.on('before-quit', () => {
+    trackerOAuth.cancel()
+    server.stop()
+  })
   process.on('exit', () => server.stop())
 }
